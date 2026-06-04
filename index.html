@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Privacy Policy – Auto Notif | KANIC</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0d0d0d;
+      --surface: #161616;
+      --border: #2a2a2a;
+      --accent: #00e5a0;
+      --accent2: #005c41;
+      --text: #e8e8e8;
+      --muted: #888;
+      --mono: 'Space Mono', monospace;
+      --sans: 'DM Sans', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 2rem 2rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      background: rgba(13,13,13,0.92);
+      backdrop-filter: blur(12px);
+      z-index: 10;
+    }
+    .logo-badge {
+      background: var(--accent);
+      color: #000;
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 0.3rem 0.7rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    header h1 {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+    header h1 span { color: var(--accent); }
+
+    /* HERO */
+    .hero {
+      padding: 5rem 2rem 4rem;
+      max-width: 780px;
+      margin: 0 auto;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-tag {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--accent);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .hero-tag::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .hero h2 {
+      font-family: var(--mono);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+    .hero h2 span { color: var(--accent); }
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 560px;
+      font-weight: 300;
+    }
+    .meta-row {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .meta-label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .meta-value {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    /* CONTENT */
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 3rem 2rem 6rem;
+    }
+    .section {
+      margin-bottom: 3.5rem;
+      padding-bottom: 3.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .section:last-child {
+      border-bottom: none;
+    }
+    .section-num {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--accent2);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+    .section h3 {
+      font-family: var(--mono);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 1.2rem;
+      letter-spacing: -0.01em;
+    }
+    .section p {
+      color: #c0c0c0;
+      font-weight: 300;
+      margin-bottom: 1rem;
+    }
+    .section p:last-child { margin-bottom: 0; }
+
+    /* HIGHLIGHT BOX */
+    .highlight {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 1.2rem 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .highlight p {
+      color: var(--text);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    /* LIST */
+    ul.policy-list {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0;
+    }
+    ul.policy-list li {
+      display: flex;
+      gap: 0.8rem;
+      align-items: flex-start;
+      color: #c0c0c0;
+      font-weight: 300;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #1e1e1e;
+      font-size: 0.95rem;
+    }
+    ul.policy-list li:last-child { border-bottom: none; }
+    ul.policy-list li::before {
+      content: '→';
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      margin-top: 0.15rem;
+      flex-shrink: 0;
+    }
+
+    /* CONTACT */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .contact-box .label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .contact-box .value {
+      font-size: 1rem;
+      color: var(--accent);
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+    footer span { color: var(--accent); }
+
+    @media (max-width: 600px) {
+      .hero { padding: 3rem 1.2rem 2.5rem; }
+      main { padding: 2rem 1.2rem 4rem; }
+      header { padding: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-badge">KANIC</div>
+  <h1>Auto Notif — <span>Privacy Policy</span></h1>
+</header>
+
+<section class="hero">
+  <div class="hero-tag">Legal Document</div>
+  <h2>Privacy<br/><span>Policy</span></h2>
+  <p>This policy explains how Auto Notif handles your data. We are committed to transparency and your privacy.</p>
+  <div class="meta-row">
+    <div class="meta-item">
+      <span class="meta-label">App Name</span>
+      <span class="meta-value">Auto Notif</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Developer</span>
+      <span class="meta-value">KANIC</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Effective Date</span>
+      <span class="meta-value">June 4, 2026</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Last Updated</span>
+      <span class="meta-value">June 4, 2026</span>
+    </div>
+  </div>
+</section>
+
+<main>
+
+  <div class="section">
+    <div class="section-num">01 — Overview</div>
+    <h3>Introduction</h3>
+    <p>Auto Notif ("the App") is a personal productivity tool developed by KANIC. This Privacy Policy describes how the App accesses, uses, and handles your data when you use the App on your Android device.</p>
+    <p>By using Auto Notif, you agree to the practices described in this policy. If you do not agree, please uninstall the App.</p>
+    <div class="highlight">
+      <p>Auto Notif does <strong>not</strong> collect, store, sell, or share your personal data with any third party. All notification data processed by the App is stored <strong>locally on your device only</strong> and is never transmitted to any external server.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-num">02 — Permissions</div>
+    <h3>Permissions We Request</h3>
+    <p>Auto Notif requires the following Android permissions to function. Each permission is used solely for the purpose described below and for no other reason:</p>
+    <ul class="policy-list">
+      <li><strong>Notification Access (NotificationListenerService)</strong> — This is the core permission required by the App. It allows Auto Notif to listen to and read incoming notification content from selected payment apps (DANA, BCA Mobile, BRI) that the user has explicitly enabled inside the App. This permission is used exclusively to detect and record incoming payment transaction notifications on the user's device. The App does not read notifications from any other app outside of those the user has toggled on.</li>
+      <li><strong>Internet Access</strong> — Required solely to validate the user's license key against our secure backend server during the initial activation process. No notification content, personal data, or transaction information is transmitted over the internet. Internet access is used only for license verification and nothing else.</li>
+    </ul>
+    <p>We do not request any permissions beyond what is strictly necessary for the App to function. We do not request access to contacts, location, camera, microphone, storage, SMS, or any other sensitive Android permission.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-num">03 — Data Usage</div>
+    <h3>How We Use Your Data</h3>
+    <p>Auto Notif reads notification content solely for the purpose of helping users monitor and track their own incoming payment transactions from the following supported apps:</p>
+    <ul class="policy-list">
+      <li><strong>DANA</strong> — Reads incoming e-wallet payment and transfer notifications to display transaction details within the App.</li>
+      <li><strong>BCA Mobile (myBCA)</strong> — Reads incoming banking transaction notifications to display balance updates and payment confirmations within the App.</li>
+      <li><strong>BRI Mobile</strong> — Reads incoming banking transaction notifications to display payment and transfer information within the App.</li>
+    </ul>
+    <p>The notification data that is read by the App — including transaction amounts, sender information, and timestamps — is processed entirely on the user's device. This data is displayed within the App for the user's personal reference and stored locally in the App's internal storage as a transaction history log.</p>
+    <p>This data is never uploaded, shared, or accessible outside of the user's own device. The data exists solely on the user's device and remains under the user's full control at all times.</p>
+    <p>Users can clear their local transaction history at any time from within the App settings. Uninstalling the App will permanently delete all locally stored data.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-num">04 — Data Storage</div>
+    <h3>Data Storage & Retention</h3>
+    <p>All data collected and processed by Auto Notif is stored exclusively on the user's local device using Android's internal app storage. This storage is private to the App and is not accessible by other apps on the device.</p>
+    <p>Auto Notif does <strong>not</strong> operate any external server, database, or cloud storage of any kind for user data. KANIC does not have access to, and does not retain, any notification content or transaction data from users' devices.</p>
+    <p>The only outbound network request the App makes is a license key validation during the initial App activation. This request contains only the license key string. It does not include any personal information, device identifiers, notification content, or transaction data of any kind.</p>
+    <p>Transaction history stored locally on the device is retained until the user manually clears it through the App settings or uninstalls the App entirely.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-num">05 — Third Parties</div>
+    <h3>Third-Party Services</h3>
+    <p>Auto Notif does not integrate with any third-party analytics, advertising, or data collection services. We do not use Firebase Analytics, Google Analytics, Facebook SDK, Crashlytics, or any similar library that collects user behavioral data.</p>
+    <p>The only external server interaction is a license key verification request to KANIC's own backend. This request contains only the license key string and returns only a valid or invalid response. No user data of any kind is stored on this server.</p>
+    <ul class="policy-list">
+      <li><strong>KANIC License Backend</strong> — A private server used exclusively to confirm whether a license key is active. No personal data, device data, or notification content is involved in this process.</li>
+    </ul>
+    <p>No advertising SDKs, crash reporting tools, A/B testing frameworks, or any other data-collecting third-party libraries are embedded in this App.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-num">06 — Notification Access Declaration</div>
+    <h3>Why We Need Notification Access</h3>
+    <p>Auto Notif uses Android's <strong>NotificationListenerService</strong> API, which is a sensitive permission that requires explicit user approval. We want to be fully transparent about why this permission is necessary and how it is used.</p>
+    <p>The sole purpose of this permission is to allow the App to automatically detect when a payment notification arrives from DANA, BCA Mobile, or BRI — apps that the user has explicitly selected inside Auto Notif. Without this permission, the App cannot function, as it would have no way to detect incoming transactions.</p>
+    <p>The App does <strong>not</strong> use Notification Access to:</p>
+    <ul class="policy-list">
+      <li>Read notifications from apps other than those the user has enabled</li>
+      <li>Monitor personal messages, social media, email, or any non-payment notifications</li>
+      <li>Transmit notification content to any external server</li>
+      <li>Build user profiles or behavioral data</li>
+      <li>Perform any action beyond displaying and locally storing the detected transaction information</li>
+    </ul>
+    <p>Users can revoke Notification Access at any time by going to Android Settings → Notification Access → Auto Notif → and toggling it off. Revoking this permission will stop the App from detecting new transactions but will not affect previously stored local history.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-num">07 — Children</div>
+    <h3>Children's Privacy</h3>
+    <p>Auto Notif is not designed for or directed at children under the age of 13. We do not knowingly collect any information from children.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-num">08 — Changes</div>
+    <h3>Changes to This Policy</h3>
+    <p>We may update this Privacy Policy from time to time. Changes will be reflected by updating the "Last Updated" date at the top of this page. Continued use of the App after changes constitutes acceptance of the updated policy.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-num">09 — Contact</div>
+    <h3>Contact Us</h3>
+    <p>If you have questions or concerns about this Privacy Policy, please contact:</p>
+    <div class="contact-box">
+      <span class="label">Developer</span>
+      <span class="value">KANIC</span>
+      <span class="label" style="margin-top:0.8rem;">Email</span>
+      <span class="value">kanicinak@gmail.com</span>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  © 2026 <span>KANIC</span> — Auto Notif. All rights reserved.
+</footer>
+
+</body>
+</html>
